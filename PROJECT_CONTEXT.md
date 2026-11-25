@@ -33,6 +33,6 @@
 - Texto progresivo, completado por clic; inmediato con movimiento reducido. Transiciones entre escenarios y audio aún no implementados.
 
 ## Estado inicial
-- Plaza al atardecer con fondo, sprites de Alex y Robin y retratos SVG originales temporales.
+- Plaza al atardecer con composición propia a partir de Puny World Tileset (Shade, CC0); sprites de Alex y Robin y retratos SVG originales temporales.
 - Introducción, tres ramificaciones, cierre común y reinicio.
-- Sin fuentes pixeladas ni audio definitivos; se usa tipografía monoespaciada del sistema.
+- Tipografía Public Pixel (GGBotNet, CC0) local; sin audio. Fuentes y licencias documentadas en README.

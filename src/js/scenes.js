@@ -3,7 +3,7 @@ import { state } from './state.js';
 const scenes = {
   plaza: {
     label: 'Plaza de un pueblo rural al atardecer',
-    background: '/assets/backgrounds/plaza.svg',
+    background: '/assets/backgrounds/plaza-pixel.png',
     characters: [
       { id: 'alex', name: 'Alex', position: 'left' },
       { id: 'robin', name: 'Robin', position: 'right' },

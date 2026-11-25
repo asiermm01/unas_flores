@@ -1,6 +1,6 @@
 # Stardew Interactive
 
-Una pequeña experiencia narrativa audiovisual interactiva inspirada en la calidez y la estética pixel art de Stardew Valley. Alex y Robin conversan en la plaza al atardecer; tres respuestas conducen a reacciones diferentes. No es un juego de exploración. El escenario, los sprites y los retratos son SVG originales temporales, no recursos del juego.
+Una pequeña experiencia narrativa audiovisual interactiva inspirada en la calidez y la estética pixel art de Stardew Valley. Alex y Robin conversan en la plaza al atardecer; tres respuestas conducen a reacciones diferentes. No es un juego de exploración. El escenario combina una composición original con recursos CC0; los sprites y retratos son SVG originales temporales. No se incluyen recursos del juego.
 
 ## Tecnologías
 
@@ -46,6 +46,12 @@ El texto aparece progresivamente; un clic en la caja lo completa y el siguiente 
 
 Coloca recursos propios o con licencia adecuada en la carpeta correspondiente de `public/assets/` y tipografías en `public/fonts/`. Los archivos de `public` se referencian desde la raíz, por ejemplo `/assets/backgrounds/claro.png`. No se incluyen recursos protegidos de Stardew Valley.
 
-Para un escenario nuevo, añade su identificador, ruta de fondo y personajes en `src/js/scenes.js` y referencia el identificador desde los diálogos. Para un personaje, añade su definición a la escena y sus SVG en `public/assets/characters/<id>.svg` y `public/assets/portraits/<id>-neutral.svg`; usa ese identificador como `portrait` en los diálogos. Las posiciones actuales son `left` y `right`. Opcionalmente, un diálogo puede definir `expression` y usar un retrato llamado `<id>-<expression>.svg`. La tipografía monoespaciada del sistema es temporal; se puede sustituir por una fuente pixelada apropiada en `public/fonts/`.
+Para un escenario nuevo, añade su identificador, ruta de fondo y personajes en `src/js/scenes.js` y referencia el identificador desde los diálogos. Para un personaje, añade su definición a la escena y sus SVG en `public/assets/characters/<id>.svg` y `public/assets/portraits/<id>-neutral.svg`; usa ese identificador como `portrait` en los diálogos. Las posiciones actuales son `left` y `right`. Opcionalmente, un diálogo puede definir `expression` y usar un retrato llamado `<id>-<expression>.svg`.
 
 La reproducción de audio y las transiciones entre escenarios diferentes quedan como posibles ampliaciones.
+
+## Recursos y licencias
+
+- El fondo `public/assets/backgrounds/plaza-pixel.png` es una composición original que incorpora elementos de [16x16 Puny World Tileset](https://opengameart.org/content/16x16-puny-world-tileset), de Shade, publicado bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- La fuente local [Public Pixel](https://opengameart.org/content/public-pixel-font), de GGBotNet, se distribuye bajo CC0; su licencia está incluida en `public/fonts/public-pixel-license.txt`.
+- Los personajes, los retratos y el fondo SVG anterior son originales del proyecto y se conservan como recursos temporales.
