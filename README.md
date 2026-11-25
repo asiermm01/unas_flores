@@ -1,0 +1,51 @@
+# Stardew Interactive
+
+Una pequeña experiencia narrativa audiovisual interactiva inspirada en la calidez y la estética pixel art de Stardew Valley. Alex y Robin conversan en la plaza al atardecer; tres respuestas conducen a reacciones diferentes. No es un juego de exploración. El escenario, los sprites y los retratos son SVG originales temporales, no recursos del juego.
+
+## Tecnologías
+
+- HTML5, CSS3 y JavaScript con módulos ES.
+- Vite para el desarrollo y la compilación.
+- Sin backend ni motor de videojuegos. GSAP podría evaluarse en el futuro si hiciera falta.
+
+## Instalación y ejecución
+
+Se necesita Node.js 18 o superior y npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Abre la dirección local indicada por Vite. Para comprobar la compilación de producción, ejecuta `npm run build`; `npm run preview` permite previsualizarla.
+
+## Estructura
+
+```text
+public/
+  assets/          fondos, personajes, retratos, interfaz, animaciones y audio
+  fonts/           tipografías
+src/
+  data/dialogues.js  datos y ramificaciones narrativas
+  js/                entrada, diálogos, escenas, interacciones y estado
+  styles/            estilos generales, diálogo, personajes y animaciones
+index.html
+vite.config.js
+PROJECT_CONTEXT.md
+```
+
+Las carpetas de recursos contienen archivos `.keep` para conservar la estructura; no son recursos gráficos.
+
+## Conversaciones
+
+Los nodos se definen en `src/data/dialogues.js`, identificados por una clave y un `id` iguales. Cada nodo incluye `character`, `portrait`, `scene` y `text`. Usa `next` para avanzar o `options` para ofrecer respuestas con `text` y `next`. Cada opción puede incluir `state` para actualizar variables narrativas. También puede definirse `state` en un nodo, aplicado al entrar en él. Las elecciones se registran en `state.decisions`; las variables, en `state.variables`.
+
+El texto aparece progresivamente; un clic en la caja lo completa y el siguiente avanza. Las opciones aparecen al terminar el texto. El nodo final usa `actions` con la acción `finish`, que muestra el cierre y permite reiniciar. Para nuevas acciones, añade explícitamente su comportamiento en `src/js/interactions.js`. Los identificadores de destino y escena deben existir. Con la preferencia de movimiento reducido, el texto aparece inmediatamente.
+
+## Escenarios y personajes
+
+Coloca recursos propios o con licencia adecuada en la carpeta correspondiente de `public/assets/` y tipografías en `public/fonts/`. Los archivos de `public` se referencian desde la raíz, por ejemplo `/assets/backgrounds/claro.png`. No se incluyen recursos protegidos de Stardew Valley.
+
+Para un escenario nuevo, añade su identificador, ruta de fondo y personajes en `src/js/scenes.js` y referencia el identificador desde los diálogos. Para un personaje, añade su definición a la escena y sus SVG en `public/assets/characters/<id>.svg` y `public/assets/portraits/<id>-neutral.svg`; usa ese identificador como `portrait` en los diálogos. Las posiciones actuales son `left` y `right`. Opcionalmente, un diálogo puede definir `expression` y usar un retrato llamado `<id>-<expression>.svg`. La tipografía monoespaciada del sistema es temporal; se puede sustituir por una fuente pixelada apropiada en `public/fonts/`.
+
+La reproducción de audio y las transiciones entre escenarios diferentes quedan como posibles ampliaciones.

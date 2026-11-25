@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" shape-rendering="crispEdges">
+  <rect width="640" height="360" fill="#e99f72"/>
+  <rect y="38" width="640" height="35" fill="#f3b982"/>
+  <rect y="73" width="640" height="35" fill="#f7cf91"/>
+  <rect x="456" y="33" width="32" height="32" fill="#ffe4a0"/>
+  <path d="M75 48h25v-5h18v5h17v6H75zm308 29h18v-5h18v5h17v5h-53z" fill="#fbe0ad"/>
+  <path d="M0 130h32v-14h22v-12h25V92h25v15h20v12h17v11h26v-16h28v-14h22v-12h25v17h24v13h19v12h24v-10h17v-12h25v-10h25v14h24v10h25v8h24v-18h25v-14h29v14h26v13h24v5h27v-13h20v-12h22v-11h25v14h22v13h18v9h28v64H0z" fill="#b68e7c"/>
+  <path d="M0 156h18v-13h18v-12h18v12h14v-19h18v-9h15v14h14v15h13v-11h16v-10h16v12h17v-13h15v-11h18v16h16v12h14v-10h18v-9h19v13h15v-14h14v-11h18v13h14v15h13v-12h20v-10h17v14h14v-15h20v-8h18v12h17v14h14v-12h16v-8h17v12h14v14h21v-11h19v-8h18v14h13v16h18v-10h21v-9h17v13h14v13h26v48H0z" fill="#708961"/>
+  <rect y="184" width="640" height="176" fill="#9cae6d"/>
+  <path d="M0 235h640v125H0z" fill="#a9b775"/>
+  <path d="M0 296h640v64H0z" fill="#92a867"/>
+  <path d="M0 249h640v18H0z" fill="#cbb27f"/>
+  <path d="M0 254h640v9H0z" fill="#e2c594"/>
+  <path d="M268 360l37-105h48l66 105z" fill="#d0b386"/>
+  <path d="M284 360l31-105h20l52 105z" fill="#dfc394"/>
+  <path d="M290 303h14v3h-14zm58 17h13v3h-13zm-36 25h10v3h-10zm42-61h10v3h-10zM46 257h12v3H46zm479 1h16v3h-16z" fill="#b69b72"/>
+  <!-- Casas de madera, ventanas y tejados -->
+  <path d="M42 169h156v73H42z" fill="#76503c"/>
+  <path d="M47 166h146v70H47z" fill="#deb47c"/>
+  <path d="M30 170l19-38h134l24 38h-8l-21-29H53l-15 29z" fill="#704338"/>
+  <path d="M39 163l17-28h121l19 28z" fill="#a85f45"/>
+  <path d="M50 150h135v3H50zm8-10h115v3H58z" fill="#c77c55"/>
+  <path d="M58 179h31v29H58zm83 0h31v29h-31z" fill="#754a37"/>
+  <path d="M62 183h23v21H62zm83 0h23v21h-23z" fill="#ffe1a0"/>
+  <path d="M72 183h3v21h-3zm83 0h3v21h-3zm-93 9h23v3H62zm83 0h23v3h-23z" fill="#a77c51"/>
+  <path d="M100 178h31v58h-31z" fill="#704638"/>
+  <path d="M105 182h21v54h-21z" fill="#a66c49"/>
+  <path d="M121 206h3v3h-3z" fill="#f5d291"/>
+  <path d="M444 164h142v78H444z" fill="#79513e"/>
+  <path d="M449 161h132v75H449z" fill="#c99d6d"/>
+  <path d="M432 164l25-42h116l25 42h-9l-21-32H462l-21 32z" fill="#6e4337"/>
+  <path d="M444 157l17-29h108l18 29z" fill="#925345"/>
+  <path d="M457 141h116v3H457zm6-9h104v3H463z" fill="#b36b50"/>
+  <path d="M463 174h33v31h-33zm73 0h33v31h-33z" fill="#714c39"/>
+  <path d="M467 178h25v23h-25zm73 0h25v23h-25z" fill="#ffdb8d"/>
+  <path d="M478 178h3v23h-3zm73 0h3v23h-3zm-84 10h25v3h-25zm73 0h25v3h-25z" fill="#aa8050"/>
+  <path d="M500 180h28v56h-28z" fill="#704638"/>
+  <path d="M504 184h20v52h-20z" fill="#a36a4a"/>
+  <!-- Valla, faroles y vegetación -->
+  <path d="M0 219h37v4H0zm0 12h37v4H0zm8-20h5v30H8zm22 0h5v30h-5zm169 8h55v4h-55zm0 12h55v4h-55zm7-20h5v30h-5zm26 0h5v30h-5zm153 8h54v4h-54zm0 12h54v4h-54zm8-20h5v30h-5zm26 0h5v30h-5zm168 8h53v4h-53zm0 12h53v4h-53zm7-20h5v30h-5zm25 0h5v30h-5z" fill="#805b40"/>
+  <path d="M257 224h5v42h-5zm-4-10h13v12h-13zm124 10h5v42h-5zm-4-10h13v12h-13z" fill="#614d3b"/>
+  <path d="M256 216h7v7h-7zm120 0h7v7h-7z" fill="#ffe5a0"/>
+  <path d="M0 178h11v-22h11v-14h34v11h12v17h10v27H0zm573 3h10v-24h12v-16h29v13h12v16h4v27h-67z" fill="#527a55"/>
+  <path d="M0 165h12v-12h13v-9h25v11h10v11h9v12H0zm585 0h10v-12h12v-10h19v12h14v23h-55z" fill="#72925c"/>
+  <path d="M18 194h8v45h-8zm590 0h8v45h-8z" fill="#76573d"/>
+  <path d="M9 279h30v-6h23v6h12v10H9zm466 9h20v-7h27v6h17v9h-64zm92-12h21v-5h20v5h14v10h-55z" fill="#6f945b"/>
+  <path d="M30 279h4v4h-4zm16-4h4v4h-4zm441 10h4v4h-4zm25-1h4v4h-4zm65-9h4v4h-4zm27 0h4v4h-4z" fill="#f4d19c"/>
+  <path d="M110 299h20v-8h30v8h11v16h-61zm349 22h19v-8h28v8h15v17h-62z" fill="#77985b"/>
+  <path d="M118 299h4v4h-4zm21-5h4v4h-4zm15 7h4v4h-4zm314 22h4v4h-4zm19-6h4v4h-4zm19 7h4v4h-4z" fill="#f2bc8c"/>
+  <path d="M0 338h68v-6h21v6h26v22H0zm546-3h25v-7h31v7h38v25h-94z" fill="#78955d"/>
+  <path d="M24 337h4v4h-4zm28-2h4v4h-4zm35 7h4v4h-4zm482-6h4v4h-4zm30-3h4v4h-4zm21 8h4v4h-4z" fill="#eeb785"/>
+</svg>

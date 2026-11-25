@@ -1,0 +1,19 @@
+.characters { position: absolute; inset: 0; pointer-events: none; }
+.character {
+  position: absolute;
+  bottom: 12%;
+  width: 9%;
+  min-width: 44px;
+  max-width: 90px;
+  filter: brightness(.86) saturate(.9);
+  transition: filter var(--transition-speed), transform var(--transition-speed);
+}
+.character img { display: block; width: 100%; image-rendering: pixelated; }
+.character-left { left: 37%; }
+.character-right { right: 37%; }
+.character.is-speaking { filter: brightness(1.08) saturate(1.1) drop-shadow(0 0 3px #fff0b0); transform: translateY(-4px); }
+@media (max-width: 600px) {
+  .character { width: 13%; bottom: 11%; }
+  .character-left { left: 30%; }
+  .character-right { right: 30%; }
+}

@@ -1,0 +1,34 @@
+.dialogue {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  min-height: 195px;
+  padding: 20px 24px;
+  background: var(--cream);
+  border: 6px solid var(--wood);
+  box-shadow: inset 0 0 0 3px var(--cream-light), inset 0 0 0 6px var(--wood-light);
+  cursor: pointer;
+}
+.portrait-frame { flex: 0 0 130px; align-self: flex-start; padding: 5px; background: #aa7049; border: 4px solid #70452f; box-shadow: inset 0 0 0 2px #efbe7b; }
+.portrait { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; }
+.dialogue-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.speaker-row { display: flex; align-items: center; gap: 12px; }
+.speaker-name { color: #914e30; font-size: 19px; font-weight: bold; }
+.speaker-line { height: 3px; flex: 1; background: #d5a16b; }
+.dialogue-text { margin: 15px 0; min-height: 2.8em; color: var(--ink); font-size: clamp(15px, 1.8vw, 19px); line-height: 1.55; }
+.dialogue-controls { margin-top: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.dialogue-controls button { cursor: pointer; color: var(--ink); }
+.continue-button { border: 0; padding: 5px 1px 5px 8px; background: transparent; color: #8c5638 !important; font-size: 13px; font-weight: bold; }
+.continue-button::after { content: ' ▼'; color: #b8633a; }
+.choice-button { width: 100%; text-align: left; padding: 8px 10px; border: 2px solid #bb8553; background: #fbe9bf; font-size: 14px; line-height: 1.4; }
+.choice-button::before { content: '▶ '; color: #b96c3e; }
+.dialogue-controls button:hover { color: #9c4d2e; background: #fff3d4; }
+.dialogue-controls button:focus-visible { outline: 3px solid #426b50; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .dialogue { min-height: 150px; gap: 10px; padding: 14px 12px; }
+  .portrait-frame { flex-basis: 76px; padding: 3px; border-width: 3px; }
+  .speaker-name { font-size: 16px; }
+  .dialogue-text { font-size: 14px; margin: 8px 0 10px; }
+  .choice-button { font-size: 12px; padding: 7px; }
+  .continue-button { font-size: 12px; }
+}
