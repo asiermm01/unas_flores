@@ -58,7 +58,7 @@ export function showDialogue(id) {
   state.currentDialogue = id;
   applyStateChanges(dialogue.state);
   speaker.textContent = dialogue.character;
-  portrait.src = `/assets/portraits/${dialogue.portrait}-${dialogue.expression || 'neutral'}.svg`;
+  portrait.src = `/assets/portraits/${dialogue.portrait}-${dialogue.expression || 'neutral'}.png`;
   highlightCharacter(dialogue.portrait);
   currentText = dialogue.text;
   text.textContent = '';

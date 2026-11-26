@@ -20,15 +20,18 @@
             <div class="characters" id="characters" aria-label="Personajes de la escena"></div>
           </div>
           <section class="dialogue" id="dialogue" aria-label="Conversación">
-            <div class="portrait-frame" aria-hidden="true">
-              <img class="portrait" id="portrait" alt="" />
-            </div>
-            <div class="dialogue-content">
-              <div class="speaker-row"><span class="speaker-name" id="speaker"></span><span class="speaker-line"></span></div>
+            <img class="dialogue-template" src="/assets/ui/dialogue-template.png" alt="" aria-hidden="true" />
+            <div class="dialogue-narrative">
               <p class="dialogue-text" id="dialogue-text" aria-hidden="true"></p>
               <p class="visually-hidden" id="dialogue-announcement" aria-live="polite" aria-atomic="true"></p>
               <div class="dialogue-controls" id="dialogue-controls"></div>
             </div>
+            <aside class="character-panel" aria-label="Personaje activo">
+              <div class="portrait-frame" aria-hidden="true">
+                <img class="portrait" id="portrait" alt="" />
+              </div>
+              <div class="name-plate"><span class="speaker-name" id="speaker"></span></div>
+            </aside>
           </section>
           <section class="ending" id="ending" aria-label="Fin de la escena" hidden>
             <div class="ending-card">
