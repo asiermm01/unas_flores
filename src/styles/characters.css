@@ -9,11 +9,13 @@
   transition: filter var(--transition-speed), transform var(--transition-speed);
 }
 .character img { display: block; width: 100%; image-rendering: pixelated; }
-.character-left { left: 37%; }
-.character-right { right: 37%; }
+.character-left { left: 3.5%; }
+.character-right { right: 3.5%; }
+/* The left sprite has an extra transparent pixel row beneath its feet. */
+.character-alex img { transform: translateY(3.125%); }
 .character.is-speaking { filter: brightness(1.08) saturate(1.1) drop-shadow(0 0 3px #fff0b0); transform: translateY(-4px); }
 @media (max-width: 600px) {
-  .character { width: 13%; bottom: 11%; }
-  .character-left { left: 30%; }
-  .character-right { right: 30%; }
+  .character { width: 13%; min-width: 0; bottom: 11%; }
+  .character-left { left: 2%; }
+  .character-right { right: 2%; }
 }

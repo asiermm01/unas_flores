@@ -5,8 +5,8 @@ const scenes = {
     label: 'Plaza de un pueblo rural al atardecer',
     background: '/assets/backgrounds/plaza-pixel.png',
     characters: [
-      { id: 'alex', name: 'Alex', position: 'left' },
-      { id: 'robin', name: 'Robin', position: 'right' },
+      { id: 'alex', name: 'Alex', position: 'left', sprite: '/assets/characters/asier.png' },
+      { id: 'robin', name: 'Robin', position: 'right', sprite: '/assets/characters/candela.png' },
     ],
   },
 };
@@ -29,9 +29,9 @@ export function showScene(sceneId) {
   charactersElement.replaceChildren(...scene.characters.map((character) => {
     const figure = document.createElement('div');
     figure.className = `character character-${character.id} character-${character.position}`;
-    figure.setAttribute('aria-label', `${character.name}, personaje temporal`);
+    figure.setAttribute('aria-label', character.name);
     const sprite = document.createElement('img');
-    sprite.src = `/assets/characters/${character.id}.svg`;
+    sprite.src = character.sprite;
     sprite.alt = '';
     figure.append(sprite);
     return figure;
