@@ -6,8 +6,8 @@ const scenes = {
     location: 'PLAZA DEL PUEBLO',
     background: '/assets/backgrounds/mapa.webp',
     characters: [
-      { id: 'alex', name: 'Alex', position: 'left', sprite: '/assets/characters/asier.png' },
-      { id: 'robin', name: 'Robin', position: 'right', sprite: '/assets/characters/candela.png' },
+      { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier.png' },
+      { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela.png' },
     ],
   },
   bosque: {
@@ -15,8 +15,8 @@ const scenes = {
     location: 'BOSQUE',
     background: '/assets/backgrounds/mapa bonito.webp',
     characters: [
-      { id: 'alex', name: 'Alex', position: 'left', sprite: '/assets/characters/asier.png' },
-      { id: 'robin', name: 'Robin', position: 'right', sprite: '/assets/characters/candela.png' },
+      { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier.png' },
+      { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela.png' },
     ],
   },
 };

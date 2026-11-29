@@ -9,4 +9,4 @@
 .character-left { left: 42.2%; }
 .character-right { right: 46.8%; }
 /* The left sprite has an extra transparent pixel row beneath its feet. */
-.character-alex img { transform: translateY(3.125%); }
+.character-asier img { transform: translateY(3.125%); }

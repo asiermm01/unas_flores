@@ -33,6 +33,6 @@
 - Texto progresivo, completado por clic; inmediato con movimiento reducido. El fundido entre escenas permanece activo; el audio aún no está implementado.
 
 ## Estado inicial
-- Plaza con mapa proporcionado para el proyecto; sprites de cuerpo entero proporcionados para Alex y Robin y retratos originales.
+- Plaza con mapa proporcionado para el proyecto; sprites de cuerpo entero proporcionados para Asier y Candela y retratos originales.
 - Introducción en la plaza, tres ramificaciones, transición común al bosque, diálogo provisional y reinicio.
 - Tipografía Public Pixel (GGBotNet, CC0) local; sin audio. Fuentes y licencias documentadas en README.
