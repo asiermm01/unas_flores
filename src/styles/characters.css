@@ -1,21 +1,14 @@
 .characters { position: absolute; inset: 0; pointer-events: none; }
 .character {
   position: absolute;
-  bottom: 12%;
-  width: 9%;
-  min-width: 44px;
-  max-width: 90px;
+  bottom: 52.2%;
+  width: 6%;
   filter: brightness(.86) saturate(.9);
   transition: filter var(--transition-speed), transform var(--transition-speed);
 }
 .character img { display: block; width: 100%; image-rendering: pixelated; }
-.character-left { left: 3.5%; }
-.character-right { right: 3.5%; }
+.character-left { left: 41.7%; }
+.character-right { right: 46.3%; }
 /* The left sprite has an extra transparent pixel row beneath its feet. */
 .character-alex img { transform: translateY(3.125%); }
 .character.is-speaking { filter: brightness(1.08) saturate(1.1) drop-shadow(0 0 3px #fff0b0); transform: translateY(-4px); }
-@media (max-width: 600px) {
-  .character { width: 13%; min-width: 0; bottom: 11%; }
-  .character-left { left: 2%; }
-  .character-right { right: 2%; }
-}

@@ -33,6 +33,6 @@
 - Texto progresivo, completado por clic; inmediato con movimiento reducido. Transiciones entre escenarios y audio aún no implementados.
 
 ## Estado inicial
-- Plaza al atardecer con composición propia a partir de Puny World Tileset (Shade, CC0); sprites de cuerpo entero proporcionados para Alex y Robin y retratos originales.
+- Plaza con mapa proporcionado para el proyecto; sprites de cuerpo entero proporcionados para Alex y Robin y retratos originales.
 - Introducción, tres ramificaciones, cierre común y reinicio.
 - Tipografía Public Pixel (GGBotNet, CC0) local; sin audio. Fuentes y licencias documentadas en README.

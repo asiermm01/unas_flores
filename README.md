@@ -1,6 +1,6 @@
 # Stardew Interactive
 
-Una pequeña experiencia narrativa audiovisual interactiva inspirada en la calidez y la estética pixel art de Stardew Valley. Alex y Robin conversan en la plaza al atardecer; tres respuestas conducen a reacciones diferentes. No es un juego de exploración. El escenario combina una composición original con recursos CC0 y personajes propios. No se incluyen recursos del juego.
+Una pequeña experiencia narrativa audiovisual interactiva inspirada en la calidez y la estética pixel art de Stardew Valley. Alex y Robin conversan en la plaza al atardecer; tres respuestas conducen a reacciones diferentes. No es un juego de exploración. El escenario utiliza un mapa proporcionado para el proyecto y personajes propios.
 
 ## Tecnologías
 
@@ -52,6 +52,6 @@ La reproducción de audio y las transiciones entre escenarios diferentes quedan 
 
 ## Recursos y licencias
 
-- El fondo `public/assets/backgrounds/plaza-pixel.png` es una composición original que incorpora elementos de [16x16 Puny World Tileset](https://opengameart.org/content/16x16-puny-world-tileset), de Shade, publicado bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- El fondo actual `public/assets/backgrounds/mapa.webp` fue proporcionado para el proyecto. El fondo anterior `public/assets/backgrounds/plaza-pixel.png` es una composición original que incorpora elementos de [16x16 Puny World Tileset](https://opengameart.org/content/16x16-puny-world-tileset), de Shade, publicado bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - La fuente local [Public Pixel](https://opengameart.org/content/public-pixel-font), de GGBotNet, se distribuye bajo CC0; su licencia está incluida en `public/fonts/public-pixel-license.txt`.
 - Los sprites de cuerpo entero fueron proporcionados para el proyecto; los retratos y el fondo SVG anterior son originales del proyecto.
