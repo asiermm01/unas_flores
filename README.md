@@ -55,5 +55,6 @@ La reproducción de audio queda como posible ampliación.
 ## Recursos y licencias
 
 - Los fondos `public/assets/backgrounds/mapa.webp` y `public/assets/backgrounds/mapa bonito.webp` fueron proporcionados para el proyecto. El fondo anterior `public/assets/backgrounds/plaza-pixel.png` es una composición original que incorpora elementos de [16x16 Puny World Tileset](https://opengameart.org/content/16x16-puny-world-tileset), de Shade, publicado bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
-- La fuente local [Public Pixel](https://opengameart.org/content/public-pixel-font), de GGBotNet, se distribuye bajo CC0; su licencia está incluida en `public/fonts/public-pixel-license.txt`.
+- La fuente principal `public/fonts/stardew-valley-es-tilde-realmente-corregida.otf` fue proporcionada para el proyecto e incluye tildes y eñes; comprueba su licencia antes de distribuirla. Los símbolos que no incluye usan la fuente de reserva.
+- La fuente de reserva [Public Pixel](https://opengameart.org/content/public-pixel-font), de GGBotNet, se distribuye bajo CC0; su licencia está incluida en `public/fonts/public-pixel-license.txt`.
 - Los sprites de cuerpo entero y los retratos con expresiones fueron proporcionados para el proyecto; los retratos neutrales y el fondo SVG anterior son originales del proyecto.

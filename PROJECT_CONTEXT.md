@@ -35,4 +35,4 @@
 ## Estado inicial
 - Plaza con mapa proporcionado para el proyecto; sprites de cuerpo entero proporcionados para Asier y Candela y retratos originales.
 - Introducción en la plaza, tres ramificaciones, transición común al bosque, diálogo provisional y reinicio.
-- Tipografía Public Pixel (GGBotNet, CC0) local; sin audio. Fuentes y licencias documentadas en README.
+- Tipografía principal Stardew Valley ES proporcionada para el proyecto y Public Pixel (GGBotNet, CC0) como reserva; sin audio. Fuentes y licencias documentadas en README.
