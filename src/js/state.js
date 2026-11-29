@@ -1,6 +1,7 @@
 const createInitialState = () => ({
   currentScene: null,
   currentDialogue: null,
+  isTransitioning: false,
   activeCharacters: [],
   decisions: [],
   variables: {},

@@ -19,7 +19,7 @@
 - `index.html`: estructura de la escena y puntos de montaje.
 - `src/js/main.js`: inicializa interacciones y primer diálogo.
 - `src/js/dialogue.js`: presenta nombre, retrato, texto y controles.
-- `src/js/scenes.js`: define y muestra escenarios y personajes; resalta al hablante.
+- `src/js/scenes.js`: define y muestra escenarios y personajes.
 - `src/js/interactions.js`: procesa avance, elección y acciones.
 - `src/js/state.js`: escena y diálogo actuales, personajes activos, decisiones y variables.
 - `src/data/dialogues.js`: nodos narrativos independientes de la interfaz.
@@ -29,10 +29,10 @@
 ## Sistema narrativo
 - Nodos con `id`, `character`, `portrait`, `scene`, `text`, y opcionalmente `expression`, `next`, `options`, `state` y `actions`.
 - Opciones: `text`, `next` y `state` opcional. Las decisiones se registran y los cambios de estado actualizan variables.
-- Acción disponible: `finish`, seguida de un cierre con reinicio. Extender el manejador para acciones adicionales; destinos y escenas deben existir.
-- Texto progresivo, completado por clic; inmediato con movimiento reducido. Transiciones entre escenarios y audio aún no implementados.
+- Acciones disponibles: `transition`, que cambia de escenario mediante un fundido y continúa en el diálogo indicado por `next`, y `finish`, seguida de un cierre con reinicio. Extender el manejador para acciones adicionales; destinos y escenas deben existir.
+- Texto progresivo, completado por clic; inmediato con movimiento reducido. El fundido entre escenas permanece activo; el audio aún no está implementado.
 
 ## Estado inicial
 - Plaza con mapa proporcionado para el proyecto; sprites de cuerpo entero proporcionados para Alex y Robin y retratos originales.
-- Introducción, tres ramificaciones, cierre común y reinicio.
+- Introducción en la plaza, tres ramificaciones, transición común al bosque, diálogo provisional y reinicio.
 - Tipografía Public Pixel (GGBotNet, CC0) local; sin audio. Fuentes y licencias documentadas en README.

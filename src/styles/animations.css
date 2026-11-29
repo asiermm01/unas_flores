@@ -7,6 +7,3 @@
   @keyframes dialogue-enter { from { opacity: .35; } to { opacity: 1; } }
   @keyframes ending-enter { from { opacity: 0; } to { opacity: 1; } }
 }
-@media (prefers-reduced-motion: reduce) {
-  .character { transition: none; }
-}

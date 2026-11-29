@@ -1,5 +1,5 @@
 import { dialogues } from '../data/dialogues.js';
-import { highlightCharacter, showScene } from './scenes.js';
+import { showScene } from './scenes.js';
 import { applyStateChanges, state } from './state.js';
 
 const speaker = document.querySelector('#speaker');
@@ -59,7 +59,6 @@ export function showDialogue(id) {
   applyStateChanges(dialogue.state);
   speaker.textContent = dialogue.character;
   portrait.src = `/assets/portraits/${dialogue.portrait}-${dialogue.expression || 'neutral'}.png`;
-  highlightCharacter(dialogue.portrait);
   currentText = dialogue.text;
   text.textContent = '';
   announcement.textContent = `${dialogue.character}: ${dialogue.text}`;

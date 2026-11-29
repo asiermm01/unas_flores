@@ -40,18 +40,18 @@ Las carpetas de recursos contienen archivos `.keep` para conservar la estructura
 
 Los nodos se definen en `src/data/dialogues.js`, identificados por una clave y un `id` iguales. Cada nodo incluye `character`, `portrait`, `scene` y `text`. Usa `next` para avanzar o `options` para ofrecer respuestas con `text` y `next`. Cada opción puede incluir `state` para actualizar variables narrativas. También puede definirse `state` en un nodo, aplicado al entrar en él. Las elecciones se registran en `state.decisions`; las variables, en `state.variables`.
 
-El texto aparece progresivamente; un clic en la caja lo completa y el siguiente avanza. Las opciones aparecen al terminar el texto. El nodo final usa `actions` con la acción `finish`, que muestra el cierre y permite reiniciar. Para nuevas acciones, añade explícitamente su comportamiento en `src/js/interactions.js`. Los identificadores de destino y escena deben existir. Con la preferencia de movimiento reducido, el texto aparece inmediatamente.
+El texto aparece progresivamente; un clic en la caja lo completa y el siguiente avanza. Las opciones aparecen al terminar el texto. Una acción `transition` con `next` conduce a un diálogo de otra escena mediante un fundido a negro; la interacción queda bloqueada hasta que termina. La acción `finish` muestra el cierre y permite reiniciar. Para nuevas acciones, añade explícitamente su comportamiento en `src/js/interactions.js`. Los identificadores de destino y escena deben existir. Con la preferencia de movimiento reducido, el texto aparece inmediatamente; el fundido entre escenas sigue activo.
 
 ## Escenarios y personajes
 
-Coloca recursos propios o con licencia adecuada en la carpeta correspondiente de `public/assets/` y tipografías en `public/fonts/`. Los archivos de `public` se referencian desde la raíz, por ejemplo `/assets/backgrounds/claro.png`. No se incluyen recursos protegidos de Stardew Valley.
+Coloca recursos propios o con licencia adecuada en la carpeta correspondiente de `public/assets/` y tipografías en `public/fonts/`. Los archivos de `public` se referencian desde la raíz, por ejemplo `/assets/backgrounds/claro.png`.
 
 Para un escenario nuevo, añade su identificador, ruta de fondo y personajes en `src/js/scenes.js` y referencia el identificador desde los diálogos. Para un personaje, añade su definición y la ruta de su sprite (`sprite`) a la escena, y su retrato en `public/assets/portraits/<id>-neutral.png`; usa ese identificador como `portrait` en los diálogos. Las posiciones actuales son `left` y `right`. Opcionalmente, un diálogo puede definir `expression` y usar un retrato llamado `<id>-<expression>.png`.
 
-La reproducción de audio y las transiciones entre escenarios diferentes quedan como posibles ampliaciones.
+La reproducción de audio queda como posible ampliación.
 
 ## Recursos y licencias
 
-- El fondo actual `public/assets/backgrounds/mapa.webp` fue proporcionado para el proyecto. El fondo anterior `public/assets/backgrounds/plaza-pixel.png` es una composición original que incorpora elementos de [16x16 Puny World Tileset](https://opengameart.org/content/16x16-puny-world-tileset), de Shade, publicado bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Los fondos `public/assets/backgrounds/mapa.webp` y `public/assets/backgrounds/mapa bonito.webp` fueron proporcionados para el proyecto. El fondo anterior `public/assets/backgrounds/plaza-pixel.png` es una composición original que incorpora elementos de [16x16 Puny World Tileset](https://opengameart.org/content/16x16-puny-world-tileset), de Shade, publicado bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - La fuente local [Public Pixel](https://opengameart.org/content/public-pixel-font), de GGBotNet, se distribuye bajo CC0; su licencia está incluida en `public/fonts/public-pixel-license.txt`.
 - Los sprites de cuerpo entero fueron proporcionados para el proyecto; los retratos y el fondo SVG anterior son originales del proyecto.

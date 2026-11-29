@@ -10,6 +10,7 @@
   cursor: pointer;
   image-rendering: pixelated;
 }
+.dialogue[hidden] { display: none; }
 
 .dialogue-template {
   position: absolute;

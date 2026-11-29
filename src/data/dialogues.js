@@ -63,6 +63,34 @@ export const dialogues = {
   despedida: {
     id: 'despedida', character: 'Alex', portrait: 'alex', scene: 'plaza',
     text: 'Por supuesto. Vamos.',
+    actions: [{ type: 'transition', label: 'Continuar', next: 'bosque-inicio' }],
+  },
+  'bosque-inicio': {
+    id: 'bosque-inicio', character: 'Robin', portrait: 'robin', scene: 'bosque',
+    text: 'Qué tranquilo está el bosque.',
+    next: 'bosque-eleccion',
+  },
+  'bosque-eleccion': {
+    id: 'bosque-eleccion', character: 'Alex', portrait: 'alex', scene: 'bosque',
+    text: '¿Qué hacemos ahora?',
+    options: [
+      { text: 'Sigamos paseando.', next: 'bosque-paseo' },
+      { text: 'Disfrutemos de las vistas.', next: 'bosque-vistas' },
+    ],
+  },
+  'bosque-paseo': {
+    id: 'bosque-paseo', character: 'Robin', portrait: 'robin', scene: 'bosque',
+    text: 'Me parece bien. Vamos.',
+    next: 'bosque-final',
+  },
+  'bosque-vistas': {
+    id: 'bosque-vistas', character: 'Robin', portrait: 'robin', scene: 'bosque',
+    text: 'Sí, es un lugar precioso.',
+    next: 'bosque-final',
+  },
+  'bosque-final': {
+    id: 'bosque-final', character: 'Alex', portrait: 'alex', scene: 'bosque',
+    text: 'Ha sido una buena idea venir.',
     actions: [{ type: 'finish', label: 'Continuar' }],
   },
 };
