@@ -25,6 +25,7 @@ Abre la dirección local indicada por Vite. Para comprobar la compilación de pr
 public/
   assets/          fondos, personajes, retratos, interfaz, animaciones y audio
   fonts/           tipografías
+  js/              script del cursor pixelado
 src/
   data/dialogues.js  datos y ramificaciones narrativas
   js/                entrada, diálogos, escenas, interacciones y estado
@@ -36,6 +37,8 @@ PROJECT_CONTEXT.md
 
 Las carpetas de recursos contienen archivos `.keep` para conservar la estructura; no son recursos gráficos.
 
+El cursor pixelado se carga desde `public/js/pixel-cursor.js` y utiliza la paleta `nogal-vivo` (una variante más oscura y saturada de `nogal`), configurada en la etiqueta de script de `index.html`.
+
 ## Conversaciones
 
 Los nodos se definen en `src/data/dialogues.js`, identificados por una clave y un `id` iguales. Cada nodo incluye `character`, `portrait`, `scene` y `text`. Usa `next` para avanzar o `options` para ofrecer respuestas con `text` y `next`. Cada opción puede incluir `state` para actualizar variables narrativas. También puede definirse `state` en un nodo, aplicado al entrar en él. Las elecciones se registran en `state.decisions`; las variables, en `state.variables`.
@@ -46,9 +49,11 @@ El texto aparece progresivamente; un clic en la caja lo completa y el siguiente 
 
 Coloca recursos propios o con licencia adecuada en la carpeta correspondiente de `public/assets/` y tipografías en `public/fonts/`. Los archivos de `public` se referencian desde la raíz, por ejemplo `/assets/backgrounds/claro.png`.
 
-Para un escenario nuevo, añade su identificador, ruta de fondo y personajes en `src/js/scenes.js` y referencia el identificador desde los diálogos. Para un personaje, añade su definición y la ruta de su sprite (`sprite`) a la escena, y su retrato en `public/assets/portraits/<id>-neutral.png`; usa ese identificador como `portrait` en los diálogos. Las posiciones actuales son `left` y `right`. Opcionalmente, un diálogo puede definir `expression` y usar un retrato llamado `<id>-<expression>.png`.
+Para un escenario nuevo, añade su identificador, ruta de fondo y personajes en `src/js/scenes.js` y referencia el identificador desde los diálogos. Para un personaje, añade su definición y la ruta de su sprite (`sprite`) a la escena, registra sus archivos de retrato en `portraitFiles` dentro de `src/js/dialogue.js` y usa ese identificador como `portrait` en los diálogos. Las posiciones actuales son `left` y `right`. Opcionalmente, un diálogo puede definir `expression`; la tabla permite que los nombres reales de los archivos no sigan una plantilla fija.
 
-Asier y Candela disponen de las expresiones `feliz` e `incomodo` además del retrato neutral. Las ramas de la plaza y las respuestas del bosque utilizan las expresiones según el tono de cada intervención.
+Cada escena define también su imagen de interfaz (`hud.src`) y su descripción accesible (`hud.alt`). La plaza muestra las 4:30 p. m. y el bosque las 8:00 p. m.
+
+Asier y Candela utilizan sprites sombreados con sombra en el suelo y disponen de las expresiones `feliz` e `incomodo` además del retrato neutral. Las ramas de la plaza y las respuestas del bosque utilizan las expresiones según el tono de cada intervención.
 
 La reproducción de audio queda como posible ampliación.
 
@@ -58,3 +63,4 @@ La reproducción de audio queda como posible ampliación.
 - La fuente principal `public/fonts/stardew-valley-es-tilde-realmente-corregida.otf` fue proporcionada para el proyecto e incluye tildes y eñes; comprueba su licencia antes de distribuirla. Los símbolos que no incluye usan la fuente de reserva.
 - La fuente de reserva [Public Pixel](https://opengameart.org/content/public-pixel-font), de GGBotNet, se distribuye bajo CC0; su licencia está incluida en `public/fonts/public-pixel-license.txt`.
 - Los sprites de cuerpo entero y los retratos con expresiones fueron proporcionados para el proyecto; los retratos neutrales y el fondo SVG anterior son originales del proyecto.
+- Las imágenes de interfaz horaria fueron proporcionadas para el proyecto; comprueba su licencia antes de distribuirlas.

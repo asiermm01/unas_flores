@@ -3,10 +3,9 @@
   position: absolute;
   bottom: 52.2%;
   width: 5%;
-  filter: brightness(.86) saturate(.9);
 }
 .character img { display: block; width: 100%; image-rendering: pixelated; }
 .character-left { left: 42.2%; }
 .character-right { right: 46.8%; }
-/* The left sprite has an extra transparent pixel row beneath its feet. */
+/* Align the shadows despite Asier's extra transparent row. */
 .character-asier img { transform: translateY(3.125%); }

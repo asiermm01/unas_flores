@@ -5,18 +5,20 @@ const scenes = {
     label: 'Plaza de un pueblo rural al atardecer',
     location: 'PLAZA DEL PUEBLO',
     background: '/assets/backgrounds/mapa.webp',
+    hud: { src: '/assets/ui/stardew-hud-4-30pm.png', alt: 'Viernes 19, 4:30 de la tarde' },
     characters: [
-      { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier.png' },
-      { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela.png' },
+      { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier-sombreado-con-sombra-suelo.png' },
+      { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela-sombreado-con-sombra-suelo.png' },
     ],
   },
   bosque: {
     label: 'Bosque al atardecer',
     location: 'BOSQUE',
     background: '/assets/backgrounds/mapa bonito.webp',
+    hud: { src: '/assets/ui/stardew-hud-8-00pm.png', alt: 'Viernes 19, 8:00 de la tarde' },
     characters: [
-      { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier.png' },
-      { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela.png' },
+      { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier-sombreado-con-sombra-suelo.png' },
+      { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela-sombreado-con-sombra-suelo.png' },
     ],
   },
 };
@@ -27,6 +29,7 @@ const charactersElement = document.querySelector('#characters');
 const ending = document.querySelector('#ending');
 const stage = document.querySelector('.scene-stage');
 const locationLabel = document.querySelector('.location-label');
+const hud = document.querySelector('#scene-hud');
 const dialogueElement = document.querySelector('#dialogue');
 const transitionOverlay = document.querySelector('#scene-transition');
 
@@ -41,6 +44,8 @@ export function showScene(sceneId) {
   sceneElement.setAttribute('aria-label', scene.label);
   stage.setAttribute('aria-label', scene.label);
   locationLabel.textContent = scene.location;
+  hud.src = scene.hud.src;
+  hud.alt = scene.hud.alt;
   backgroundElement.style.backgroundImage = `url("${scene.background}")`;
   charactersElement.replaceChildren(...scene.characters.map((character) => {
     const figure = document.createElement('div');
@@ -60,7 +65,9 @@ export async function transitionScene(sceneId) {
 
   const image = new Image();
   image.src = scene.background;
-  await image.decode();
+  const hudImage = new Image();
+  hudImage.src = scene.hud.src;
+  await Promise.all([image.decode(), hudImage.decode()]);
 
   const duration = 800;
   let animation;

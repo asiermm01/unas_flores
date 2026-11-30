@@ -9,6 +9,18 @@ const announcement = document.querySelector('#dialogue-announcement');
 const controls = document.querySelector('#dialogue-controls');
 const dialogueElement = document.querySelector('#dialogue');
 const characterDelay = 24;
+const portraitFiles = {
+  asier: {
+    neutral: 'asier-neutral_1024.png',
+    feliz: 'asier-feliz.png',
+    incomodo: 'asier-incomodo.png',
+  },
+  candela: {
+    neutral: 'candela-neutral_1024.png',
+    feliz: 'candela-feliz.png',
+    incomodo: 'candela-incomodo.png',
+  },
+};
 let typingTimer;
 let currentText = '';
 let writing = false;
@@ -40,6 +52,15 @@ function renderControls(dialogue) {
   controls.replaceChildren(...buttons);
 }
 
+function getPortraitPath(dialogue) {
+  const expression = dialogue.expression || 'neutral';
+  const filename = portraitFiles[dialogue.portrait]?.[expression];
+  if (!filename) {
+    throw new Error(`Retrato desconocido: ${dialogue.portrait}/${expression}`);
+  }
+  return `/assets/portraits/${filename}`;
+}
+
 export function completeText() {
   if (!writing) return false;
   clearInterval(typingTimer);
@@ -58,7 +79,7 @@ export function showDialogue(id) {
   state.currentDialogue = id;
   applyStateChanges(dialogue.state);
   speaker.textContent = dialogue.character;
-  portrait.src = `/assets/portraits/${dialogue.portrait}-${dialogue.expression || 'neutral'}.png`;
+  portrait.src = getPortraitPath(dialogue);
   currentText = dialogue.text;
   text.textContent = '';
   announcement.textContent = `${dialogue.character}: ${dialogue.text}`;
