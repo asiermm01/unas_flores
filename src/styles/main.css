@@ -80,7 +80,7 @@ button { font: inherit; }
 .scene-hud { position: absolute; top: 3.4%; right: 1%; width: 19%; height: auto; image-rendering: pixelated; pointer-events: none; }
 .art-note { margin: 12px 0 0; text-align: center; color: #d4d6aa; font-size: 14px; line-height: 1.6; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.ending { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; background: #25251ddd; }
+.ending { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; background: #2b170cdd; }
 .ending[hidden] { display: none; }
 .ending-card { width: min(420px, 100%); padding: 25px; text-align: center; background: var(--cream); border: 5px solid var(--wood); outline: 3px solid var(--wood-dark); box-shadow: inset 0 0 0 3px #ffeabc; font-size: 14px; line-height: 1.7; }
 .ending-ornament { color: #b87942; font-size: 26px; }
