@@ -1,4 +1,5 @@
 import { state } from './state.js';
+import { characterNames, secondaryCharacterImages } from '../data/characters.js';
 
 const scenes = {
   plaza: {
@@ -9,6 +10,7 @@ const scenes = {
     characters: [
       { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier-sombreado-con-sombra-suelo.png' },
       { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela-sombreado-con-sombra-suelo.png' },
+      { id: 'secundario-plaza', name: characterNames.plaza, position: 'third', sprite: secondaryCharacterImages.plazaSprite, hidden: true },
     ],
   },
   bosque: {
@@ -19,6 +21,7 @@ const scenes = {
     characters: [
       { id: 'asier', name: 'Asier', position: 'left', sprite: '/assets/characters/asier-sombreado-con-sombra-suelo.png' },
       { id: 'candela', name: 'Candela', position: 'right', sprite: '/assets/characters/candela-sombreado-con-sombra-suelo.png' },
+      { id: 'secundario-bosque', name: characterNames.disguise, position: 'third', sprite: secondaryCharacterImages.disguiseSprite, hidden: true },
     ],
   },
 };
@@ -39,7 +42,7 @@ export function showScene(sceneId) {
   if (state.currentScene === sceneId) return;
 
   state.currentScene = sceneId;
-  state.activeCharacters = scene.characters.map((character) => character.id);
+  state.activeCharacters = scene.characters.filter((character) => !character.hidden).map((character) => character.id);
   sceneElement.dataset.scene = sceneId;
   sceneElement.setAttribute('aria-label', scene.label);
   stage.setAttribute('aria-label', scene.label);
@@ -51,12 +54,27 @@ export function showScene(sceneId) {
     const figure = document.createElement('div');
     figure.className = `character character-${character.id} character-${character.position}`;
     figure.setAttribute('aria-label', character.name);
+    figure.hidden = Boolean(character.hidden);
     const sprite = document.createElement('img');
     sprite.src = character.sprite;
     sprite.alt = '';
     figure.append(sprite);
     return figure;
   }));
+}
+
+export function updateCharacters(changes = []) {
+  for (const change of changes) {
+    const character = charactersElement.querySelector(`.character-${change.id}`);
+    if (!character) throw new Error(`Personaje desconocido en escena: ${change.id}`);
+    if (change.name !== undefined) character.setAttribute('aria-label', change.name);
+    if (change.sprite !== undefined) character.querySelector('img').src = change.sprite;
+    if (change.visible !== undefined) {
+      character.hidden = !change.visible;
+      state.activeCharacters = state.activeCharacters.filter((id) => id !== change.id);
+      if (change.visible) state.activeCharacters.push(change.id);
+    }
+  }
 }
 
 export async function transitionScene(sceneId) {

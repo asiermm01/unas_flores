@@ -7,5 +7,7 @@
 .character img { display: block; width: 100%; image-rendering: pixelated; }
 .character-left { left: 42.2%; }
 .character-right { right: 46.8%; }
+.character-third { left: 54.2%; }
 /* Align the shadows despite Asier's extra transparent row. */
-.character-asier img { transform: translateY(3.125%); }
+.character-asier img { transform: translateY(3.125%) scale(1.08); transform-origin: center bottom; }
+.character-secundario-plaza img { transform: scale(.7); transform-origin: center bottom; }

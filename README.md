@@ -1,6 +1,6 @@
 # Stardew Interactive
 
-Una pequeÃ±a experiencia narrativa audiovisual interactiva inspirada en la calidez y la estÃ©tica pixel art de Stardew Valley. Asier y Candela conversan en la plaza al atardecer; tres respuestas conducen a reacciones diferentes. No es un juego de exploraciÃ³n. El escenario utiliza un mapa proporcionado para el proyecto y personajes propios.
+Una pequeña experiencia narrativa audiovisual interactiva inspirada en la calidez y la estética pixel art de Stardew Valley. Asier y Candela conversan en la plaza y el bosque; una invitación termina en tres posibles respuestas. No es un juego de exploración. El escenario utiliza mapas proporcionados para el proyecto y personajes propios.
 
 ## TecnologÃ­as
 
@@ -41,6 +41,8 @@ El cursor pixelado se carga desde `public/js/pixel-cursor.js` y utiliza la palet
 
 ## Conversaciones
 
+Un nodo puede indicar en `emphasis` un fragmento literal de `text` para mostrarlo en cursiva y en `characters` una lista de cambios de personajes (`id` y, opcionalmente, `visible`, `name` o `sprite`). Los cambios permanecen hasta el siguiente cambio o escenario. Los nombres de Billy, Dimitri y su disfraz de Ghostface están juntos en `characterNames`, en `src/data/characters.js`; sus sprites y retratos están separados en `secondaryCharacterImages`. Los recursos pendientes de sustituir están marcados con `TODO: imagen propia`.
+
 Los nodos se definen en `src/data/dialogues.js`, identificados por una clave y un `id` iguales. Cada nodo incluye `character`, `portrait`, `scene` y `text`. Usa `next` para avanzar o `options` para ofrecer respuestas con `text` y `next`. Cada opciÃ³n puede incluir `state` para actualizar variables narrativas. TambiÃ©n puede definirse `state` en un nodo, aplicado al entrar en Ã©l. Las elecciones se registran en `state.decisions`; las variables, en `state.variables`.
 
 El texto aparece progresivamente; un clic en la caja lo completa y el siguiente avanza. Las opciones aparecen al terminar el texto. Una acciÃ³n `transition` con `next` conduce a un diÃ¡logo de otra escena mediante un fundido a negro; la interacciÃ³n queda bloqueada hasta que termina. La acciÃ³n `finish` muestra el cierre y permite reiniciar. Para nuevas acciones, aÃ±ade explÃ­citamente su comportamiento en `src/js/interactions.js`. Los identificadores de destino y escena deben existir. Con la preferencia de movimiento reducido, el texto aparece inmediatamente; el fundido entre escenas sigue activo.
@@ -53,7 +55,7 @@ Para un escenario nuevo, aÃ±ade su identificador, ruta de fondo y personajes e
 
 Cada escena define tambiÃ©n su imagen de interfaz (`hud.src`) y su descripciÃ³n accesible (`hud.alt`). La plaza muestra las 4:30 p. m. y el bosque las 8:00 p. m.
 
-Asier y Candela utilizan sprites sombreados con sombra en el suelo y disponen de las expresiones `feliz` e `incomodo` ademÃ¡s del retrato neutral. Las ramas de la plaza y las respuestas del bosque utilizan las expresiones segÃºn el tono de cada intervenciÃ³n.
+Asier y Candela utilizan sprites sombreados con sombra en el suelo y disponen de las expresiones `feliz`, `incomodo` y `sonrojado` además del retrato neutral. Asier también usa el sprite y el retrato disponibles con ramo; falta un retrato específico sonrojado con ramo.
 
 La reproducciÃ³n de audio queda como posible ampliaciÃ³n.
 

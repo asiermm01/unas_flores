@@ -1,5 +1,6 @@
 import { dialogues } from '../data/dialogues.js';
-import { showScene } from './scenes.js';
+import { secondaryCharacterImages } from '../data/characters.js';
+import { showScene, updateCharacters } from './scenes.js';
 import { applyStateChanges, state } from './state.js';
 
 const speaker = document.querySelector('#speaker');
@@ -14,15 +15,22 @@ const portraitFiles = {
     neutral: 'asier-neutral_1024.png',
     feliz: 'asier-feliz.png',
     incomodo: 'asier-incomodo.png',
+    sonrojado: 'asier_sonrojado.png',
+    sonrojadoRamo: 'asier-ramo-retrato.png', // TODO: imagen propia
   },
   candela: {
     neutral: 'candela-neutral_1024.png',
     feliz: 'candela-feliz.png',
     incomodo: 'candela-incomodo.png',
+    sonrojado: 'candela_sonrojado.png',
   },
+  secundarioPlaza: { neutral: secondaryCharacterImages.plazaPortrait },
+  secundarioBosque: { neutral: secondaryCharacterImages.bosquePortrait },
+  disfraz: { neutral: secondaryCharacterImages.disguisePortrait },
 };
 let typingTimer;
 let currentText = '';
+let currentEmphasis = '';
 let writing = false;
 
 function createButton(label, kind, value) {
@@ -61,11 +69,28 @@ function getPortraitPath(dialogue) {
   return `/assets/portraits/${filename}`;
 }
 
+function renderText(visible) {
+  const characters = Array.from(currentText);
+  if (!currentEmphasis) {
+    text.textContent = characters.slice(0, visible).join('');
+    return;
+  }
+  const start = Array.from(currentText.slice(0, currentText.indexOf(currentEmphasis))).length;
+  const end = start + Array.from(currentEmphasis).length;
+  const emphasis = document.createElement('em');
+  emphasis.textContent = characters.slice(start, Math.min(visible, end)).join('');
+  text.replaceChildren(
+    document.createTextNode(characters.slice(0, Math.min(visible, start)).join('')),
+    emphasis,
+    document.createTextNode(characters.slice(end, visible).join('')),
+  );
+}
+
 export function completeText() {
   if (!writing) return false;
   clearInterval(typingTimer);
   writing = false;
-  text.textContent = currentText;
+  renderText(Array.from(currentText).length);
   renderControls(dialogues[state.currentDialogue]);
   return true;
 }
@@ -75,30 +100,46 @@ export function showDialogue(id) {
   if (!dialogue) throw new Error(`Diálogo desconocido: ${id}`);
 
   clearInterval(typingTimer);
-  showScene(dialogue.scene);
-  state.currentDialogue = id;
-  applyStateChanges(dialogue.state);
-  speaker.textContent = dialogue.character;
-  portrait.src = getPortraitPath(dialogue);
-  currentText = dialogue.text;
-  text.textContent = '';
-  announcement.textContent = `${dialogue.character}: ${dialogue.text}`;
-  writing = true;
-  renderControls(dialogue);
 
-  dialogueElement.classList.remove('dialogue-enter');
-  void dialogueElement.offsetWidth;
-  dialogueElement.classList.add('dialogue-enter');
+  // Aplicar fade primero
+  text.classList.remove('text-fade');
+  portrait.classList.remove('text-fade');
+  void text.offsetWidth;
+  text.classList.add('text-fade');
+  portrait.classList.add('text-fade');
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    completeText();
-    return;
-  }
-  const characters = Array.from(currentText);
-  let visible = 0;
-  typingTimer = setInterval(() => {
-    visible += 1;
-    text.textContent = characters.slice(0, visible).join('');
-    if (visible >= characters.length) completeText();
-  }, characterDelay);
+  // Esperar a que el fade esté en su punto más oscuro (150ms de 300ms total)
+  setTimeout(() => {
+    // Ahora cambiar el contenido mientras está desvanecido
+    showScene(dialogue.scene);
+    updateCharacters(dialogue.characters);
+    state.currentDialogue = id;
+    applyStateChanges(dialogue.state);
+    speaker.textContent = dialogue.character;
+    speaker.classList.toggle('long-name', dialogue.character.length > 12);
+    portrait.classList.toggle('portrait-asier', dialogue.portrait === 'asier');
+    portrait.src = getPortraitPath(dialogue);
+    currentText = dialogue.text;
+    currentEmphasis = dialogue.emphasis || '';
+    if (currentEmphasis && !currentText.includes(currentEmphasis)) {
+      throw new Error(`Énfasis desconocido en el diálogo: ${id}`);
+    }
+    text.textContent = '';
+    announcement.textContent = `${dialogue.character}: ${dialogue.text}`;
+    writing = true;
+    renderControls(dialogue);
+
+    // Iniciar la animación de escritura
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      completeText();
+      return;
+    }
+    const characters = Array.from(currentText);
+    let visible = 0;
+    typingTimer = setInterval(() => {
+      visible += 1;
+      renderText(visible);
+      if (visible >= characters.length) completeText();
+    }, characterDelay);
+  }, 150);
 }

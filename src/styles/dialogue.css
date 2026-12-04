@@ -39,7 +39,7 @@
   overscroll-behavior: contain;
 }
 .dialogue-narrative:has(.has-options) .dialogue-text { flex-shrink: 0; padding-bottom: 1cqw; }
-.dialogue-controls.has-options { position: static; flex-shrink: 0; margin-top: auto; padding: 0 2cqw 2cqw; }
+.dialogue-controls.has-options { position: static; flex-shrink: 0; gap: .4cqw; margin-top: auto; padding: 0 2cqw 2cqw; }
 
 .dialogue-text {
   margin: 0;
@@ -49,6 +49,9 @@
   line-height: 1.15;
   letter-spacing: .025em;
   overflow-wrap: anywhere;
+}
+.dialogue-text.text-fade {
+  animation: fadingText 0.3s ease-in-out;
 }
 
 .dialogue-controls {
@@ -92,12 +95,12 @@
 }
 .choice-button {
   width: 100%;
-  min-height: 2.7cqw;
-  padding: .45cqw .65cqw;
+  min-height: 3cqw;
+  padding: .6cqw .9cqw;
   border: 2px solid #955020;
   background: #f7d49e;
   box-shadow: inset 2px 2px #ffe8af, 2px 2px #713a1c;
-  font-size: clamp(11px, 1.8cqw, 18px);
+  font-size: clamp(13px, 2.4cqw, 24px);
   line-height: 1.15;
   text-align: left;
 }
@@ -124,6 +127,15 @@
   object-fit: contain;
   image-rendering: pixelated;
 }
+.portrait.portrait-fade {
+  animation: fadingText 0.3s ease-in-out;
+}
+@keyframes fadingText {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.portrait.portrait-asier { transform: scale(1.04); }
 .name-plate {
   position: absolute;
   top: 76.5%;
@@ -143,6 +155,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.speaker-name.long-name { font-size: clamp(8px, 1.7cqw, 16px); }
 @media (max-width: 600px) {
   .dialogue { left: 4%; width: 92%; }
 }
