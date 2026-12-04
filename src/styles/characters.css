@@ -4,7 +4,19 @@
   bottom: 52.2%;
   width: 5%;
 }
-.character img { display: block; width: 100%; image-rendering: pixelated; }
+.character img { 
+  display: block; 
+  width: 100%; 
+  image-rendering: pixelated; 
+}
+.character img.sprite-fade {
+  animation: fadingSprite 0.3s ease-in-out;
+}
+@keyframes fadingSprite {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
 .character-left { left: 42.2%; }
 .character-right { right: 46.8%; }
 .character-third { left: 54.2%; }

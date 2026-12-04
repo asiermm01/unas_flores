@@ -68,7 +68,20 @@ export function updateCharacters(changes = []) {
     const character = charactersElement.querySelector(`.character-${change.id}`);
     if (!character) throw new Error(`Personaje desconocido en escena: ${change.id}`);
     if (change.name !== undefined) character.setAttribute('aria-label', change.name);
-    if (change.sprite !== undefined) character.querySelector('img').src = change.sprite;
+    
+    // Aplicar fade cuando cambia el sprite
+    if (change.sprite !== undefined) {
+      const img = character.querySelector('img');
+      img.classList.remove('sprite-fade');
+      void img.offsetWidth; // Fuerza el reflow
+      img.classList.add('sprite-fade');
+      
+      // Cambiar el sprite en la mitad del fade
+      setTimeout(() => {
+        img.src = change.sprite;
+      }, 150);
+    }
+    
     if (change.visible !== undefined) {
       character.hidden = !change.visible;
       state.activeCharacters = state.activeCharacters.filter((id) => id !== change.id);

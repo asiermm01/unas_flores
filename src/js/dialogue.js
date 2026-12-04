@@ -9,7 +9,7 @@ const text = document.querySelector('#dialogue-text');
 const announcement = document.querySelector('#dialogue-announcement');
 const controls = document.querySelector('#dialogue-controls');
 const dialogueElement = document.querySelector('#dialogue');
-const characterDelay = 24;
+const characterDelay = 60;
 const portraitFiles = {
   asier: {
     neutral: 'asier-neutral_1024.png',
@@ -108,9 +108,8 @@ export function showDialogue(id) {
   text.classList.add('text-fade');
   portrait.classList.add('text-fade');
 
-  // Esperar a que el fade esté en su punto más oscuro (150ms de 300ms total)
+  // Preparar contenido mientras está en fade (en el punto más oscuro, ~150ms)
   setTimeout(() => {
-    // Ahora cambiar el contenido mientras está desvanecido
     showScene(dialogue.scene);
     updateCharacters(dialogue.characters);
     state.currentDialogue = id;
@@ -118,6 +117,7 @@ export function showDialogue(id) {
     speaker.textContent = dialogue.character;
     speaker.classList.toggle('long-name', dialogue.character.length > 12);
     portrait.classList.toggle('portrait-asier', dialogue.portrait === 'asier');
+    portrait.classList.toggle('portrait-dimitri', dialogue.portrait === 'secundarioBosque');
     portrait.src = getPortraitPath(dialogue);
     currentText = dialogue.text;
     currentEmphasis = dialogue.emphasis || '';
@@ -128,8 +128,10 @@ export function showDialogue(id) {
     announcement.textContent = `${dialogue.character}: ${dialogue.text}`;
     writing = true;
     renderControls(dialogue);
+  }, 150);
 
-    // Iniciar la animación de escritura
+  // Iniciar mecanografía más pronto, casi al mismo tiempo que el fade (para que sea visible durante la reaparición)
+  setTimeout(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       completeText();
       return;
@@ -141,5 +143,5 @@ export function showDialogue(id) {
       renderText(visible);
       if (visible >= characters.length) completeText();
     }, characterDelay);
-  }, 150);
+  }, 170);
 }

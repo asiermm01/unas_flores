@@ -135,7 +135,8 @@
   50% { opacity: 0; }
   100% { opacity: 1; }
 }
-.portrait.portrait-asier { transform: scale(1.04); }
+.portrait.portrait-asier { }
+.portrait.portrait-dimitri { }
 .name-plate {
   position: absolute;
   top: 76.5%;
